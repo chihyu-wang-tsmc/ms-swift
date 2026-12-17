@@ -48,7 +48,7 @@ def do_sample(model: str, model_type: str, dataset: List[str], iter: int):
         handler = subprocess.Popen(
             f'{sample_cmd}' + f' > logs/sample_iter_{iter}_proc_{device}_cache.log 2>&1',
             env=os.environ.copy(),
-            shell=True,
+            shell=False,
             executable='/bin/bash')
         handlers.append(handler)
 
@@ -88,7 +88,7 @@ def do_sample(model: str, model_type: str, dataset: List[str], iter: int):
         handler = subprocess.Popen(
             f'{sample_cmd}' + f' > logs/sample_iter_{iter}_proc_{device}.log 2>&1',
             env=os.environ.copy(),
-            shell=True,
+            shell=False,
             executable='/bin/bash')
         handlers.append(handler)
 
@@ -132,7 +132,7 @@ def do_train(model: str, model_type: str, datasets: List[str], iter, cmd='sft'):
     print(f'Training iter {iter}.', flush=True)
     handler = subprocess.Popen(
         f'{train_cmd}' + f' > logs/train_iter_{iter}.log 2>&1',
-        shell=True,
+        shell=False,
         env=os.environ.copy(),
         executable='/bin/bash')
     handler.wait()
@@ -165,7 +165,7 @@ def do_eval(model, model_type: str, iter):
     env = os.environ.copy()
     env['CUDA_VISIBLE_DEVICES'] = '0'
     handler = subprocess.Popen(
-        f'{eval_cmd}' + f' > logs/eval_iter_{iter}.log 2>&1', shell=True, env=env, executable='/bin/bash')
+        f'{eval_cmd}' + f' > logs/eval_iter_{iter}.log 2>&1', shell=False, env=env, executable='/bin/bash')
     handler.wait()
 
     acc = None
