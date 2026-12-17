@@ -595,7 +595,7 @@ def _wait_until_accessible(
     import urllib.request
 
     auth = {'Authorization': f'Bearer {api_key}'} if api_key else {}
-    context = ssl._create_unverified_context() if scheme == 'https' else None
+    context = ssl.create_default_context() if scheme == 'https' else None
     deadline = time.time() + timeout
 
     def _poll(url: str, body: Optional[Dict[str, Any]]) -> None:
