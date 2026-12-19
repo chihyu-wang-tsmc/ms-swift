@@ -123,7 +123,7 @@ class ExpManager:
             logger.info(f'Running cmd: {runtime["running_cmd"]}, env: {runtime.get("env", {})}')
             os.makedirs('exp', exist_ok=True)
             log_file = os.path.join('exp', f'{exp.name}.eval.log')
-            exp.handler = subprocess.Popen(runtime['running_cmd'] + f' > {log_file} 2>&1', env=envs, shell=True)
+            exp.handler = subprocess.Popen(runtime['running_cmd'] + f' > {log_file} 2>&1', env=envs, shell=False)
             self.exps.append(exp)
             self.assert_gpu_not_overlap()
             return
@@ -141,7 +141,7 @@ class ExpManager:
             logger.info(f'Running cmd: {runtime["running_cmd"]}, env: {runtime.get("env", {})}')
             os.makedirs('exp', exist_ok=True)
             log_file = os.path.join('exp', f'{exp.name}.{exp.cmd}.log')
-            exp.handler = subprocess.Popen(runtime['running_cmd'] + f' > {log_file} 2>&1', env=envs, shell=True)
+            exp.handler = subprocess.Popen(runtime['running_cmd'] + f' > {log_file} 2>&1', env=envs, shell=False)
             self.exps.append(exp)
             self.assert_gpu_not_overlap()
 
