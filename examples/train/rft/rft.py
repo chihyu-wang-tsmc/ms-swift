@@ -44,7 +44,7 @@ def do_sample(model: str, model_type: str, dataset: List[str], iter: int):
         handler = subprocess.Popen(
             f'{sample_cmd}' + f' > logs/sample_iter_{iter}_proc_{device}_cache.log 2>&1',
             env=os.environ.copy(),
-            shell=True,
+            shell=False,
             executable='/bin/bash')
         handlers.append(handler)
 
